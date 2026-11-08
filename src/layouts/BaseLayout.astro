@@ -1,37 +1,12 @@
 ---
 import '../styles/tokens.css';
 import '../styles/global.css';
+import '../styles/phase2.css';
 import { profile } from '../data/profile';
-
-interface Props {
-  title: string;
-  description: string;
-}
+interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <title>{title}</title>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
-    <header class="site-header">
-      <div class="shell header-inner">
-        <a class="brand" href="/" aria-label={`${profile.name}, home`}>{profile.name}</a>
-        <nav aria-label="Main navigation">
-          <a href="#about">About</a>
-          <a href="#research">Research</a>
-          <a href="#interests">Interests</a>
-        </nav>
-      </div>
-    </header>
-    <main id="main" tabindex="-1"><slot /></main>
-    <footer class="site-footer">
-      <div class="shell"><p>© {new Date().getFullYear()} {profile.name}</p></div>
-    </footer>
-  </body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content={description} /><title>{title}</title></head><body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="shell header-inner"><a class="brand" href="/" aria-label={`${profile.name}, home`}>{profile.name}</a><nav aria-label="Main navigation"><a href="/projects/">Projects</a><a href="/research/">Research</a><a href="/experience/">Experience</a><a href="/education/">Education</a><a href="/contact/">Contact</a><a href="/#sections">All sections</a></nav></div></header>
+<main id="main" tabindex="-1"><slot /></main><footer class="site-footer"><div class="shell"><p>© {new Date().getFullYear()} {profile.name}</p></div></footer></body></html>
