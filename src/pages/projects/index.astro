@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { profile } from '../../data/profile';
+const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
+const volumes = [{number: 1, title: 'Volume I'}, {number: 2, title: 'Volume II'}, {number: 3, title: 'Volume III'}] as const;
+---
+<BaseLayout title={`Projects | ${profile.name}`} description="Explore AI and software projects in three volumes."><section class="shell reading-page"><a class="back-link" href="/#sections">← All sections</a><h1>Projects</h1><p class="lead">Explore projects across three volumes.</p>
+  {volumes.map((volume) => <section aria-labelledby={`volume-${volume.number}`}><h2 id={`volume-${volume.number}`}>{volume.title}</h2><ul class="entry-list">{entries.filter((entry) => entry.data.volume === volume.number).map((entry) => <li><article><h3><a href={`/projects/${entry.id}/`}>{entry.data.title}</a></h3><p>{entry.data.description}</p><p class="entry-meta">{entry.data.status}</p></article></li>)}</ul>{entries.filter((entry) => entry.data.volume === volume.number).length === 0 && <p>No projects in this volume yet.</p>}</section>)}
+</section></BaseLayout>
