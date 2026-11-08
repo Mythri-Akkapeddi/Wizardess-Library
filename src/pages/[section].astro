@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExternalLinks from '../components/ExternalLinks.astro';
+import { profile } from '../data/profile';
+export async function getStaticPaths() {
+  const sections = await getCollection('sections');
+  return sections.map((entry) => ({ params: { section: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<BaseLayout title={`${entry.data.title} | ${profile.name}`} description={entry.data.description}>
+  <article class="shell reading-page"><a class="back-link" href="/#sections">← All sections</a><h1>{entry.data.title}</h1><p class="lead">{entry.data.description}</p><div class="prose"><Content /></div><ExternalLinks links={entry.data.links} /></article>
+</BaseLayout>

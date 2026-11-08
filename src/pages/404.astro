@@ -1,0 +1,5 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+---
+<BaseLayout title={`Page not found | ${profile.name}`} description="The requested page could not be found."><section class="shell reading-page"><h1>Page not found</h1><p>This page could not be found.</p><a href="/">Return to the home page</a></section></BaseLayout>
