@@ -1,0 +1,5 @@
+---
+interface Props { links: { label: string; url: string }[] }
+const { links } = Astro.props;
+---
+{links.length > 0 && <section class="external-links" aria-label="External links"><h2>Links</h2><ul>{links.map((link) => <li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <span class="external-notice">(opens in a new tab)</span></a></li>)}</ul></section>}
