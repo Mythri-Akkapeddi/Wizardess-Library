@@ -1,0 +1,19 @@
+---
+import { contact } from '../data/contact';
+const email = contact.email.trim();
+const profiles = [
+  { label: 'GitHub', url: contact.github },
+  { label: 'LinkedIn', url: contact.linkedin },
+  { label: 'Instagram', url: contact.instagram },
+  { label: 'Spotify', url: contact.spotify },
+].filter((item) => /^https:\/\/[^\s]+$/i.test(item.url.trim()));
+---
+<section aria-labelledby="contact-links-title" class="contact-links">
+  <h2 id="contact-links-title">Contact and profiles</h2>
+  {email || profiles.length ? (
+    <ul>
+      {email && <li><a href={`mailto:${email}`}>Email: {email}</a></li>}
+      {profiles.map((item) => <li><a href={item.url.trim()} target="_blank" rel="noopener noreferrer">{item.label} <span class="external-notice">(opens in a new tab)</span></a></li>)}
+    </ul>
+  ) : <p>Contact details are not available yet.</p>}
+</section>
