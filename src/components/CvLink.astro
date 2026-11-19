@@ -1,0 +1,9 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { cvPath } from '../data/contact';
+interface Props { showMissing?: boolean; className?: string }
+const { showMissing = false, className } = Astro.props;
+const hasCv = existsSync(join(process.cwd(), 'public', 'cv.pdf'));
+---
+{hasCv ? <a href={cvPath} download class={className}>Download CV <span class="external-notice">(PDF)</span></a> : showMissing && <p>CV is not available yet.</p>}
