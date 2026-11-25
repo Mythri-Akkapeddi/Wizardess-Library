@@ -1,36 +1,13 @@
 ---
-import { shelfGroups } from '../data/library';
+import { books } from '../data/scene';
 ---
-<section class="library" aria-labelledby="library-title">
-  <div class="library-heading shell">
-    <p class="eyebrow">A collection of ideas and adventures</p>
-    <h2 id="library-title">Explore the library</h2>
-    <p>Choose a book to explore a section. You can also use the <a href="#sections">section index</a>.</p>
+<section class="scene-section" aria-label="The library">
+  <div class="scene">
+    <img class="scene-image" src="/images/library/scene.webp" alt="" width="1536" height="1024" fetchpriority="high" />
+    <nav class="book-hotspots" aria-label="Library books">
+      {books.map((book) => <a class="book-hotspot" href={book.href} data-reader style={`--x:${book.x}%;--y:${book.y}%;--w:${book.w}%;--h:${book.h}%`} aria-label={`Open ${book.label}`}><span>{book.label}</span></a>)}
+      <button class="scroll-hotspot" type="button" data-intro-open aria-label="Open introduction"><span>Introduction</span></button>
+    </nav>
   </div>
-  <div class="library-room">
-    <div class="library-case">
-      <img class="library-case-art" src="/images/library/bookcase.webp" alt="" width="1459" height="1078" />
-      <div class="library-shelves">
-        {shelfGroups.map((group) => (
-          <section class="shelf-group" aria-label={group.label}>
-            {group.books.map((book) => (
-              <a class:list={['book-spine', `book-spine--${book.color}`]} href={book.href}>
-                <span class="book-spine__label">{book.label}</span>
-              </a>
-            ))}
-          </section>
-        ))}
-      </div>
-    </div>
-    <div class="library-desk" aria-label="The scholar’s desk">
-      <img class="desk-art" src="/images/library/desk.webp" alt="" width="1600" height="683" loading="lazy" />
-      <img class="desk-candle" src="/images/library/candle.webp" alt="" width="800" height="1200" loading="lazy" />
-      <a class="desk-about" href="/about/" aria-label="About me">
-        <img src="/images/library/about-book.webp" alt="" width="1536" height="1024" loading="lazy" />
-        <span>About me</span>
-      </a>
-      <img class="desk-magnifier" src="/images/library/magnifier.webp" alt="" width="1600" height="800" loading="lazy" />
-      <img class="desk-dino" src="/images/library/dino.webp" alt="" width="1536" height="1024" loading="lazy" />
-    </div>
-  </div>
+  <noscript><p class="no-script-intro"><a href="/about/">About this portfolio</a> · <a href="/projects/">Explore projects</a></p></noscript>
 </section>
