@@ -2,39 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LibraryScene from '../components/LibraryScene.astro';
 import { profile } from '../data/profile';
-import '../styles/library.css';
-const sections = [
-  ['Education', '/education/', 'Degree and academic background'],
-  ['Research', '/research/', 'Conference work and research'],
-  ['Experience', '/experience/', 'Professional and research experience'],
-  ['Projects', '/projects/', 'Project chronicles in three volumes'],
-  ['Technical skills', '/skills/', 'Languages, tools and methods'],
-  ['Downloads', '/downloads/', 'CV and other materials'],
-  ['Awards', '/awards/', 'Scholarships and recognition'],
-  ['Certifications', '/certifications/', 'Credentials and proficiency'],
-  ['Research interests', '/research-interests/', 'Questions and areas of interest'],
-  ['Currently exploring', '/exploring/', 'Topics currently being explored'],
-  ['Personal interests', '/interests/', 'Beyond AI'],
-  ['About', '/about/', 'A little introduction'],
-  ['Correspondence', '/contact/', 'Get in touch']
-];
 ---
-<BaseLayout title={`${profile.name} | AI portfolio`} description="AI research, projects, experience and interests.">
-  <section class="hero shell" aria-labelledby="hero-title">
-    <p class="eyebrow">A portfolio of research &amp; creation</p>
-    <h1 id="hero-title">{profile.name}</h1>
-    <p class="hero-role">{profile.role}</p>
-    <p class="intro">{profile.introduction}</p>
-    <div class="actions">
-      <a class="button button-primary" href="#library-title">Explore the library</a>
-      <a class="button button-secondary" href="/projects/">Projects</a>
-      <a class="button button-secondary" href="/research/">Research</a>
-    </div>
-  </section>
+<BaseLayout title={`${profile.name} | AI portfolio`} description="AI research, projects, experience and interests." isLibrary={true}>
+  <h1 class="visually-hidden">{profile.name} — AI portfolio</h1>
   <LibraryScene />
-  <section class="shell sections-area" id="sections" aria-labelledby="sections-title">
-    <p class="eyebrow">A straightforward way to browse</p>
-    <h2 id="sections-title">The section index</h2>
-    <div class="content-grid section-grid">{sections.map(([title, url, description]) => <article class="content-card"><h3><a href={url}>{title}</a></h3><p>{description}</p></article>)}</div>
-  </section>
+  <dialog class="intro-dialog" aria-labelledby="intro-title">
+    <div class="intro-parchment">
+      <button class="intro-close" type="button" data-intro-close aria-label="Close introduction">×</button>
+      <p class="intro-kicker">Welcome to the library</p>
+      <h2 id="intro-title">{profile.name}</h2>
+      <p class="intro-role">{profile.role}</p>
+      <p>{profile.introduction}</p>
+      <div class="intro-actions"><button type="button" data-intro-close>Skip to Library</button><a href="/projects/" data-reader>Projects</a><a href="/research/" data-reader>Research</a></div>
+    </div>
+  </dialog>
 </BaseLayout>
