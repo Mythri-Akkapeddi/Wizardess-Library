@@ -3,40 +3,30 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/phase2.css';
 import '../styles/phase3.css';
+import '../styles/library-scene.css';
 import { profile } from '../data/profile';
+import { books } from '../data/scene';
 import CvLink from '../components/CvLink.astro';
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
-const mainNav = [
-  ['Projects', '/projects/'], ['Research', '/research/'],
-  ['Experience', '/experience/'], ['Education', '/education/'],
-  ['About', '/about/'], ['Contact', '/contact/']
-];
+interface Props { title: string; description: string; isLibrary?: boolean }
+const { title, description, isLibrary = false } = Astro.props;
+const mainNav = [['Projects','/projects/'], ['Research','/research/'], ['Experience','/experience/'], ['Education','/education/'], ['About','/about/'], ['Contact','/contact/']];
 ---
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content={description} />
-  <title>{title}</title>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="/" aria-label={`${profile.name}, home`}>{profile.name}</a>
-      <nav class="primary-nav" aria-label="Main navigation">
-        {mainNav.map(([label, href]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
-        <a href="/#sections">All sections</a>
-        <CvLink className="nav-cv" />
-      </nav>
-    </div>
-  </header>
-  <main id="main" tabindex="-1"><slot /></main>
-  <footer class="site-footer"><div class="shell footer-inner">
-    <p>© {new Date().getFullYear()} {profile.name}</p>
-    <nav aria-label="Footer navigation"><a href="/#sections">All sections</a><a href="/contact/">Contact</a><CvLink /></nav>
-  </div></footer>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="description" content={description} /><title>{title}</title></head>
+<body class:list={[isLibrary && 'library-page']}>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="scene-header"><a class="scene-brand" href="/" aria-label={`${profile.name}, home`}>{profile.name}</a>
+  <nav class="scene-navigation" aria-label="Main navigation">{mainNav.map(([label, href]) => <a href={href} data-reader>{label}</a>)}<CvLink /></nav>
+  {isLibrary && <button type="button" class="intro-reopen" data-intro-open>Introduction</button>}
+  <details class="quick-index" id="sections"><summary>Section index</summary><nav aria-label="Section index">{books.map((book) => <a href={book.href} data-reader>{book.label}</a>)}</nav></details>
+</header>
+<main id="main" tabindex="-1"><slot /></main>
+{!isLibrary && <footer class="site-footer"><div class="shell"><a href="/">Return to the library</a></div></footer>}
+<dialog class="reader-dialog" aria-labelledby="reader-title">
+  <div class="reader-paper">
+    <div class="reader-top"><h2 id="reader-title">Book</h2><button type="button" data-reader-close aria-label="Close book">Close ×</button></div>
+    <div class="reader-inner"><nav class="reader-index" aria-label="Book chapters"><h3>Contents</h3><ol data-reader-index></ol></nav><div class="reader-page" data-reader-page tabindex="-1"></div></div>
+    <div class="reader-controls"><button type="button" data-prev>Previous</button><span data-position aria-live="polite"></span><button type="button" data-next>Next</button></div>
+  </div>
+</dialog>
+<script src="../scripts/library-reader.js"></script>
+</body></html>
