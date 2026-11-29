@@ -1,0 +1,22 @@
+@font-face { font-family:'Library Serif'; src:url('/fonts/DejaVuSerif.ttf') format('truetype'); font-style:normal; font-weight:400; font-display:swap; }
+@font-face { font-family:'Library Quill'; src:url('/fonts/DejaVuSerif-Italic.ttf') format('truetype'); font-style:italic; font-weight:400; font-display:swap; }
+.reader-dialog .book-page { font: 1.05rem/1.6 'Library Serif',Georgia,serif; padding:clamp(2rem,4.2vw,4.5rem); }
+.reader-dialog .book-page h2,.reader-dialog .book-page h3,.reader-dialog .book-page h4 { font-family:'Library Quill',Georgia,serif; font-style:italic; font-weight:400; color:#714313; }
+.reader-dialog .book-page > h3 { font-size:clamp(1.5rem,2.5vw,2.2rem); margin:0 0 1.2rem; }
+.reader-dialog .book-page a { text-decoration-thickness:1px; }
+.reader-dialog .book-index { display:flex; flex-direction:column; align-items:stretch; gap:.14rem; }
+.reader-dialog .book-index button { width:100%; min-height:2.15rem; margin:0; padding:.32rem .25rem; border:0; border-radius:0; background:transparent; color:#2b1e14; box-shadow:none; text-align:left; font:inherit; line-height:1.35; text-decoration:none; cursor:pointer; }
+.reader-dialog .book-index button:hover { color:#75420f; text-decoration:underline; text-underline-offset:.2em; }
+.reader-dialog .book-index button:focus-visible { outline:2px solid #704012; outline-offset:1px; }
+.reader-dialog .book-index .index-chapter { font-weight:700; margin-top:.25rem; }
+.reader-dialog .book-index .index-sub { padding-left:1.2rem; font-size:.92em; font-weight:400; }
+.reader-dialog .book-index .index-group { text-align:left; font-weight:700; margin:.7rem 0 .15rem; }
+.contents-drawer nav { font:1rem/1.5 'Library Serif',Georgia,serif; }
+.contents-drawer nav .book-index { gap:.1rem; }
+.contents-drawer nav .book-index button { font-size:.94rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .book-hotspot:hover { transition:background-color .16s ease,outline-color .16s ease; }
+  .reader-dialog[open] .reader-paper { animation:reader-appear .22s ease-out; }
+  @keyframes reader-appear { from { opacity:0; transform:translateY(.5rem); } to { opacity:1; transform:translateY(0); } }
+}
+@media (max-width:800px) { .reader-dialog .book-page { padding:1.3rem; } }
