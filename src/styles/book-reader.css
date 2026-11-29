@@ -1,0 +1,27 @@
+/* Reader layer; the library artwork and existing direct pages are unchanged. */
+body.direct-reader main { position:relative; }
+.reader-dialog { width:min(96vw,1200px); }
+.reader-dialog .reader-paper { padding:clamp(.8rem,2vw,1.7rem); max-height:94vh; background:#35251a; border:1px solid #ae8b5e; color:#fff5e1; }
+.reader-dialog .reader-top { align-items:center; border-color:#a98a61; }
+.reader-dialog .reader-top h2 { color:#fff5e1; margin:0; font-size:clamp(1.25rem,2vw,1.8rem); }
+.book-body { display:flex; position:relative; gap:.45rem; margin:1rem 0; align-items:stretch; }
+.book-spread { flex:1; min-width:0; display:grid; grid-template-columns:1fr 1fr; background:#eee0bf url('/images/library/open-book.webp') center/100% 100% no-repeat; border-radius:.4rem; }
+.book-page { color:#251a12; min-width:0; min-height:min(60vh,33rem); max-height:60vh; overflow:auto; padding:clamp(1.1rem,3vw,3rem); overflow-wrap:anywhere; line-height:1.65; }
+.book-page h2,.book-page h3,.book-page h4 { color:#251a12; }
+.book-page a { color:#54300a; }
+.book-page .entry-list article { background:#f7ecd7; border-color:#9b7b55; }
+.book-page .entry-meta,.book-page .lead { color:#48372a; }
+.contents-drawer { flex:0 0 auto; max-width:min(14rem,28vw); color:#fff5e1; }
+.contents-drawer summary { writing-mode:vertical-rl; cursor:pointer; padding:.7rem .45rem; min-height:44px; border:1px solid #b99b6f; background:#4b3221; }
+.contents-drawer[open] summary { writing-mode:horizontal-tb; }
+.contents-drawer nav { overflow:auto; max-height:55vh; min-width:11rem; padding:.5rem; background:#f5e8cc; color:#291d14; }
+.contents-drawer nav button { display:block; width:100%; margin:.2rem 0; text-align:left; }
+.reader-dialog .book-index button { display:block; width:100%; text-align:left; margin:.2rem 0; }
+.reader-dialog .book-index .index-group { text-align:center; font-weight:700; margin:1rem 0 .5rem; }
+.reader-dialog .book-index .index-sub { padding-left:1rem; font-size:.9em; }
+.reader-dialog .reader-controls { border-color:#a98a61; flex-wrap:wrap; }
+.reader-dialog button:focus-visible,.reader-dialog summary:focus-visible { outline:3px solid #734417; outline-offset:2px; }
+@media (max-width:800px) { .book-spread { grid-template-columns:1fr; background:#f2e3c5; } .book-page { min-height:0; max-height:none; padding:1.3rem; } .book-left:empty { display:none; } .book-page + .book-page { border-top:1px solid #b99b6f; } .book-body { max-height:65vh; overflow:auto; } .contents-drawer { max-width:45vw; } .reader-controls { font-size:.9rem; } }
+/* Direct links retain their server-rendered HTML underneath the enhanced reader. */
+body.direct-reader::before { content:''; position:fixed; inset:0; background:#181311 url('/images/library/scene.webp') center/cover no-repeat; z-index:1; }
+body.direct-reader .scene-header { z-index:2; }
