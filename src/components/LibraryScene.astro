@@ -6,6 +6,7 @@ import { books } from '../data/scene';
     <img class="scene-image" src="/images/library/scene.webp" alt="" width="1536" height="1024" fetchpriority="high" />
     <nav class="book-hotspots" aria-label="Library books">
       {books.map((book) => <a class="book-hotspot" href={book.href} data-reader style={`--x:${book.x}%;--y:${book.y}%;--w:${book.w}%;--h:${book.h}%`} aria-label={`Open ${book.label}`}><span>{book.label}</span></a>)}
+      <button type="button" class="candle-toggle candle-hotspot" data-candle-toggle aria-pressed="false"><span>Candlelight: off</span></button>
       <button class="scroll-hotspot" type="button" data-intro-open aria-label="Open introduction"><span>Introduction</span></button>
     </nav>
   </div>
