@@ -4,6 +4,7 @@ import '../styles/global.css';
 import '../styles/phase2.css';
 import '../styles/phase3.css';
 import '../styles/library-scene.css';
+import '../styles/book-reader.css';
 import { profile } from '../data/profile';
 import { books } from '../data/scene';
 import CvLink from '../components/CvLink.astro';
@@ -24,8 +25,11 @@ const mainNav = [['Projects','/projects/'], ['Research','/research/'], ['Experie
 <dialog class="reader-dialog" aria-labelledby="reader-title">
   <div class="reader-paper">
     <div class="reader-top"><h2 id="reader-title">Book</h2><button type="button" data-reader-close aria-label="Close book">Close ×</button></div>
-    <div class="reader-inner"><nav class="reader-index" aria-label="Book chapters"><h3>Contents</h3><ol data-reader-index></ol></nav><div class="reader-page" data-reader-page tabindex="-1"></div></div>
-    <div class="reader-controls"><button type="button" data-prev>Previous</button><span data-position aria-live="polite"></span><button type="button" data-next>Next</button></div>
+    <div class="book-body">
+      <details class="contents-drawer"><summary>Contents</summary><nav aria-label="Book contents" data-contents></nav></details>
+      <div class="book-spread" aria-live="polite"><section class="book-page book-left" data-page-left></section><section class="book-page book-right" data-page-right></section></div>
+    </div>
+    <div class="reader-controls"><button type="button" data-prev>Previous pages</button><button type="button" data-to-index>Back to index</button><span data-position aria-live="polite"></span><button type="button" data-next>Next pages</button></div>
   </div>
 </dialog>
 <script src="../scripts/library-reader.js"></script>
