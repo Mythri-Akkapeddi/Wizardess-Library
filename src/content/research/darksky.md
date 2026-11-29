@@ -6,6 +6,12 @@ order: 10
 links: []
 ---
 
+---
+
+---
+
+---
+
 ## Citation and status
 
 **Authors:** M.A., S.A.  
@@ -14,11 +20,16 @@ links: []
 **Status:** Accepted and presented.  
 **Role:** M.A. is first and corresponding author.
 
-The conference was technically co-sponsored by IEEE Germany Section. Add the DOI and official publication link only if and when confirmed.
+The conference was technically co-sponsored by IEEE Germany Section. Add the DOI 
+
+---
+and official publication link only if and when confirmed.
 
 ## Overview
 
 The research explores year-over-year owl population decline across Europe using ecological observations and satellite nighttime-light data.
+
+---
 
 ## Replace before publication
 
