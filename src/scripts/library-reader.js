@@ -1,3 +1,4 @@
+import { indexPageSizes } from '../data/book-settings.js';
 // existing static pages remain the source of truth and no-JS fallback.
 document.documentElement.classList.add('js');
 const dialog = document.querySelector('.reader-dialog');
@@ -90,29 +91,58 @@ async function buildChapters(url, root) {
   for(const c of chapters) c.subs=[...c.node.querySelectorAll('h3,h4')].map(labelOf);
   return {name,overview,chapters,education:false};
 }
-function makeIndexEntry(item) {
-  if(item.kind==='group') {const h=document.createElement('p');h.className='index-group';h.textContent=item.text;return h;}
-  return button(item.text,()=>goTo(item.page,item.anchor),item.kind==='sub'?'index-sub':'');
+// Manual page breaks are Markdown horizontal rules: a line containing --- in the body.
+// If a chapter has no explicit break, subsection headings give sensible starter pages.
+function paginate(node) {
+  const flat = [];
+  for (const child of node.childNodes) {
+    if (child.nodeType === Node.ELEMENT_NODE && child.classList.contains('prose')) flat.push(...child.childNodes);
+    else flat.push(child);
+  }
+  const hasBreak = flat.some(n => n.nodeType === Node.ELEMENT_NODE && n.tagName === 'HR');
+  const pages = []; let page = document.createElement('div'); let headingSeen = false;
+  for (const child of flat) {
+    if (child.nodeType === Node.ELEMENT_NODE && child.tagName === 'HR') { pages.push(page); page = document.createElement('div'); continue; }
+    if (!hasBreak && child.nodeType === Node.ELEMENT_NODE && /^H[234]$/.test(child.tagName)) {
+      if (headingSeen && page.textContent.trim()) { pages.push(page); page = document.createElement('div'); }
+      headingSeen = true;
+    }
+    page.append(child.cloneNode(true));
+  }
+  pages.push(page); return pages;
 }
-function renderIndex(container, items) {const div=document.createElement('div');div.className='book-index';for(const item of items) div.append(makeIndexEntry(item));container.append(div);}
-function makePages(book) {
-  const pages=[{kind:'blank'}];
-  const all=[{kind:'link',text:'Overview',key:'overview'}];
-  let lastGroup='';
-  book.chapters.forEach((c,i)=>{
-    if(c.group && c.group!==lastGroup) {all.push({kind:'group',text:c.group});lastGroup=c.group;}
-    all.push({kind:'link',text:book.education?c.name:`Chapter ${i+1}: ${c.name}`,key:`chapter-${i}`});
-    for(const sub of c.subs) all.push({kind:'sub',text:sub,key:`chapter-${i}`,anchor:sub});
+function makeIndexEntry(item) {
+  if (item.kind === 'group') { const h=document.createElement('p'); h.className='index-group'; h.textContent=item.text; return h; }
+  const b=button(item.text,()=>goTo(item.page,item.anchor),item.kind==='sub'?'index-sub':'index-chapter');
+  return b;
+}
+function renderIndex(container, items) { const div=document.createElement('div'); div.className='book-index'; for(const item of items) div.append(makeIndexEntry(item)); container.append(div); }
+function makePages(book, key) {
+  const indexItems=[{kind:'link',text:'Overview',key:'overview'}];
+  const chapterPages=[]; let lastGroup='';
+  book.chapters.forEach((chapter,i)=>{
+    if(chapter.group && chapter.group!==lastGroup) {indexItems.push({kind:'group',text:chapter.group});lastGroup=chapter.group;}
+    const parts=paginate(chapter.node); chapterPages.push(parts);
+    indexItems.push({kind:'link',text:book.education?chapter.name:`Chapter ${i+1}: ${chapter.name}`,key:`chapter-${i}`});
+    let first=true;
+    parts.forEach((part,partIndex)=>{
+      for(const h of part.querySelectorAll('h2,h3,h4')) {
+        if(first){first=false;continue;}
+        const anchor=`book-heading-${i}-${partIndex}-${indexItems.length}`; h.dataset.bookAnchor=anchor;
+        indexItems.push({kind:'sub',text:labelOf(h),key:`chapter-${i}`,part:partIndex,anchor});
+      }
+    });
   });
-  // Index begins on the right; fixed logical chunks extend dynamically.
-  const chunks=[]; for(let i=0;i<all.length;i+=8) chunks.push(all.slice(i,i+8));
-  for(const chunk of chunks) pages.push({kind:'index',items:chunk});
-  if(pages.length % 2 === 0) pages.push({kind:'blank'}); // next must be right
-  const positions={overview:pages.length};pages.push({kind:'content',node:book.overview.node});
-  book.chapters.forEach((chapter,i)=>{positions[`chapter-${i}`]=pages.length;pages.push({kind:'content',node:chapter.node});});
-  for(const item of all) if(item.key) item.page=positions[item.key];
-  entries=all;
-  if(pages.length%2) pages.push({kind:'blank'});
+  const pages=[{kind:'blank'}];
+  const sizes=indexPageSizes[key] || indexPageSizes.default;
+  let offset=0, pageNo=0;
+  while(offset<indexItems.length) {const requested=Number(sizes[Math.min(pageNo,sizes.length-1)]); if(requested===0 && pageNo<sizes.length-1){pages.push({kind:'blank'});pageNo++;continue;} const n=Math.max(1,Number.isFinite(requested)?Math.floor(requested):7);pages.push({kind:'index',items:indexItems.slice(offset,offset+n)});offset+=n;pageNo++;}
+  if(pages.length % 2 === 0) pages.push({kind:'blank'});
+  const positions={overview:pages.length};
+  for(const part of paginate(book.overview.node)) pages.push({kind:'content',node:part});
+  book.chapters.forEach((chapter,i)=>{positions[`chapter-${i}`]=pages.length;for(const part of chapterPages[i])pages.push({kind:'content',node:part});});
+  for(const item of indexItems) if(item.key)item.page=positions[item.key]+(item.part||0);
+  entries=indexItems;if(pages.length%2)pages.push({kind:'blank'});
   return Array.from({length:pages.length/2},(_,i)=>[pages[i*2],pages[i*2+1]]);
 }
 function fill(element,p) {
@@ -127,7 +157,7 @@ function renderSpread(i) {
 }
 function goTo(pageNumber,anchor) {
   renderSpread(Math.floor(pageNumber/2));
-  if(anchor){const target=[...dialog.querySelectorAll('.book-page h2,.book-page h3,.book-page h4')].find(el=>labelOf(el)===anchor);target?.scrollIntoView({block:'nearest'});}
+  if(anchor){const target=[...dialog.querySelectorAll('.book-page [data-book-anchor]')].find(el=>el.dataset.bookAnchor===anchor);target?.scrollIntoView({block:'nearest'});}
 }
 async function open(url,{push=true,trigger=null,fromDocument=false}={}) {
   const id=++seq;
@@ -135,7 +165,7 @@ async function open(url,{push=true,trigger=null,fromDocument=false}={}) {
     const root=fromDocument?document.querySelector('main article.reading-page, main section.reading-page'):await pageFor(url.pathname);
     if(!root)throw Error('No readable page');
     const book=await buildChapters(url,root);if(id!==seq)return;
-    opener=trigger||opener;title.textContent=book.name;spreads=makePages(book);contents.replaceChildren();renderIndex(contents,entries);renderSpread(0);
+    opener=trigger||opener;title.textContent=book.name;const type=url.pathname.split('/').filter(Boolean)[0];const key=type==='projects' && url.pathname.split('/').filter(Boolean).length===1 ? `projects${/^#volume-[123]$/.test(url.hash)?url.hash.slice(-1):'1'}` : type;spreads=makePages(book,key);contents.replaceChildren();renderIndex(contents,entries);renderSpread(0);
     if(intro?.open) intro.close();if(!dialog.open)dialog.showModal();bookUrl=url.pathname+url.search+url.hash;
     if(push)history.pushState({reader:true},'',bookUrl);dialog.querySelector('[data-reader-close]').focus();
   } catch(e) { if(id===seq && !fromDocument) location.href=url.href; else { document.body.classList.remove('direct-reader'); console.error('Reader unavailable; regular page remains available.',e); } }
