@@ -1,7 +1,7 @@
 ---
 title: "Agentic AI Trip Planner"
 description: "A multi-agent travel planning and recommendation system."
-volume: 3
+volume: 1
 order: 30
 status: "Project"
 tags: ["CrewAI", "LangChain", "Recommendation systems"]
