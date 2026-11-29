@@ -1,7 +1,7 @@
 ---
 title: "Lex-RAG India"
 description: "A retrieval-augmented contract risk analyzer."
-volume: 2
+volume: 1
 order: 20
 status: "Built"
 tags: ["RAG", "Sentence Transformers", "FAISS", "Streamlit"]
