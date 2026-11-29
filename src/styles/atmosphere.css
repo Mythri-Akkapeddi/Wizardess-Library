@@ -1,0 +1,47 @@
+/* Content safety margins are based on the illustrated page's inset edges. */
+@media (min-width: 801px) {
+  .reader-dialog .book-page {
+    box-sizing: border-box;
+    min-width: 0;
+    padding-inline: clamp(3.5rem, 11%, 8rem);
+    overflow-x: auto;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .reader-dialog .book-page :is(h1,h2,h3,h4,p,li,a,button) { max-width: 100%; overflow-wrap: anywhere; }
+  .reader-dialog .book-index button { width: 100%; min-width: 0; white-space: normal; }
+}
+@media (max-width: 800px) {
+  .reader-dialog .book-page { box-sizing:border-box; padding-inline: 1.3rem; overflow-wrap:anywhere; }
+}
+/* All reading text and controls remain on opaque surfaces in either mode. */
+.candle-toggle { display: none; }
+html.atmosphere-ready .candle-toggle-header {
+  display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .65rem;
+  background: #211814; color: #fff5df; border: 1px solid #d8bc80; border-radius: .3rem;
+  font: inherit; cursor: pointer;
+}
+html.atmosphere-ready .candle-hotspot {
+  display: block; position:absolute; left:19%; top:62%; width:10%; height:27%;
+  background:transparent; border:0; cursor:pointer; color:#fff7e8;
+}
+.candle-hotspot span { position:absolute; left:50%; bottom:10%; transform:translateX(-50%); white-space:nowrap; opacity:0; background:#211711; color:#fff7e8; border:1px solid #d8bc80; padding:.3rem .5rem; border-radius:.3rem; pointer-events:none; }
+.candle-hotspot:hover span, .candle-hotspot:focus-visible span { opacity:1; }
+.candle-toggle:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+.scene::after { content:''; position:absolute; inset:0; pointer-events:none; z-index:1; background:transparent; }
+html[data-candlelight='on'] .scene::after { background:rgba(155,68,11,.15); }
+.book-hotspots { z-index:2; }
+@media (prefers-reduced-motion:no-preference) {
+  .scene::after { transition:background-color .25s ease; }
+  .book-hotspot { transition:transform .18s ease, background-color .18s ease; }
+  .book-hotspot:hover, .book-hotspot:focus-visible { transform:translateY(-3px); }
+  .reader-dialog[open] .reader-paper { animation:book-arrives .22s ease-out; }
+  .scroll-hotspot.just-settled { animation:scroll-settled .45s ease-out; }
+  @keyframes book-arrives { from { opacity:0; transform:translateY(.45rem); } to { opacity:1; transform:translateY(0); } }
+  @keyframes scroll-settled { 0% { outline:3px solid #ffe6a3; background:#ffe6a330; } 100% { outline:3px solid transparent; background:transparent; } }
+}
+@media (prefers-reduced-motion:reduce) {
+  .reader-dialog[open] .reader-paper, .intro-dialog[open] .intro-parchment, .scroll-hotspot.just-settled { animation:none !important; }
+  .book-hotspot, .scene::after { transition:none !important; }
+}
+@media (max-width:850px) { html.atmosphere-ready .candle-hotspot { display:none; } }
