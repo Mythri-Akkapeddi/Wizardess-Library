@@ -1,142 +1,147 @@
+// existing static pages remain the source of truth and no-JS fallback.
 document.documentElement.classList.add('js');
-// Progressive enhancement: the existing hrefs still work without JavaScript.
 const dialog = document.querySelector('.reader-dialog');
 const intro = document.querySelector('.intro-dialog');
 const title = document.querySelector('#reader-title');
-const page = document.querySelector('[data-reader-page]');
-const index = document.querySelector('[data-reader-index]');
+const left = document.querySelector('[data-page-left]');
+const right = document.querySelector('[data-page-right]');
+const contents = document.querySelector('[data-contents]');
 const prev = document.querySelector('[data-prev]');
 const next = document.querySelector('[data-next]');
-const position = document.querySelector('[data-position]');
-let chapters = [];
-let current = 0;
-let opener = null;
-let currentUrl = null;
-let requestId = 0;
+const status = document.querySelector('[data-position]');
+const details = document.querySelector('.contents-drawer');
+const supported = /^\/(projects|research|experience|education|about|contact|skills|downloads|awards|certifications|research-interests|exploring|interests)(\/|$)/;
+let spreads = [], spread = 0, opener = null, bookUrl = null, seq = 0, direct = false, entries = [];
 const isHome = () => document.body.classList.contains('library-page');
-
-function renderChapter(i) {
-  if (!chapters.length) return;
-  current = Math.max(0, Math.min(i, chapters.length - 1));
-  page.replaceChildren(...chapters[current].nodes.map((node) => node.cloneNode(true)));
-  page.scrollTop = 0;
-  prev.disabled = current === 0;
-  next.disabled = current === chapters.length - 1;
-  position.textContent = `Chapter ${current + 1} of ${chapters.length}`;
-  index.querySelectorAll('button').forEach((button, n) => {
-    if (n === current) button.setAttribute('aria-current', 'step');
-    else button.removeAttribute('aria-current');
-  });
+const blank = () => document.createDocumentFragment();
+const labelOf = (node) => node.textContent.trim().replace(/\s+/g, ' ');
+function button(text, handler, className = '') { const b = document.createElement('button'); b.type='button'; b.textContent=text; if(className) b.className=className; b.addEventListener('click',handler); return b; }
+async function pageFor(path) {
+  const r = await fetch(path, {headers:{Accept:'text/html'}});
+  if (!r.ok) throw Error(`Could not load ${path}`);
+  const d = new DOMParser().parseFromString(await r.text(),'text/html');
+  const root = d.querySelector('main article.reading-page, main section.reading-page');
+  if (!root) throw Error('Page content not found');
+  return root;
 }
-
-function splitContent(root) {
-  // Sections and articles are logical chapters for listings. H2 headings split long articles.
-  const blocks = Array.from(root.children).filter((el) => !el.classList.contains('back-link'));
-  const groups = [];
-  let group = { title: 'Overview', nodes: [] };
-  for (const el of blocks) {
-    if (el.tagName === 'H1') continue;
-    if (el.tagName === 'SECTION' && el.querySelector('h2')) {
-      if (group.nodes.length) groups.push(group);
-      groups.push({ title: el.querySelector('h2').textContent.trim(), nodes: [el] });
-      group = { title: 'More', nodes: [] };
-    } else if (el.tagName === 'H2') {
-      if (group.nodes.length) groups.push(group);
-      group = { title: el.textContent.trim(), nodes: [el] };
-    } else if (el.classList.contains('prose')) {
-      for (const child of Array.from(el.children)) {
-        if (child.tagName === 'H2') {
-          if (group.nodes.length) groups.push(group);
-          group = { title: child.textContent.trim(), nodes: [child] };
-        } else group.nodes.push(child);
+function chapterFrom(root, name) {
+  const container = document.createElement('div');
+  const heading = document.createElement('h2'); heading.textContent=name; container.append(heading);
+  for (const el of root.children) {
+    if (el.matches('h1,.back-link')) continue;
+    container.append(el.cloneNode(true));
+  }
+  return {name, node:container, subs:Array.from(container.querySelectorAll('h2,h3,h4')).slice(1).map(el=>labelOf(el))};
+}
+function splitSections(root) {
+  const pieces = [];
+  let current = {name:'Overview', node:document.createElement('div'), subs:[]};
+  for (const el of root.children) {
+    if (el.matches('h1,.back-link')) continue;
+    const children = el.classList.contains('prose') ? [...el.children] : [el];
+    for (const child of children) {
+      if (child.tagName === 'H2') {
+        if (current.node.childNodes.length) pieces.push(current);
+        current={name:labelOf(child),node:document.createElement('div'),subs:[]};
       }
-    } else group.nodes.push(el);
-  }
-  if (group.nodes.length) groups.push(group);
-  return groups.length ? groups : [{ title: 'Overview', nodes: [root] }];
-}
-
-async function openReader(url, { push = true, trigger = null } = {}) {
-  const id = ++requestId;
-  try {
-    const response = await fetch(url.pathname, { headers: { Accept: 'text/html' } });
-    if (!response.ok) throw new Error('Page unavailable');
-    const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-    if (id !== requestId) return;
-    const root = doc.querySelector('main article.reading-page, main section.reading-page');
-    if (!root) throw new Error('Page content unavailable');
-    opener = trigger || opener;
-    title.textContent = root.querySelector('h1')?.textContent || 'Book';
-    chapters = splitContent(root);
-    index.replaceChildren();
-    chapters.forEach((chapter, n) => {
-      const li = document.createElement('li');
-      const button = document.createElement('button');
-      button.type = 'button'; button.textContent = chapter.title;
-      button.addEventListener('click', () => renderChapter(n));
-      li.append(button); index.append(li);
-    });
-    let initial = 0;
-    if (url.hash) {
-      const id = decodeURIComponent(url.hash.slice(1));
-      const found = chapters.findIndex((chapter) => chapter.nodes.some((node) => node.id === id || node.querySelector?.(`#${CSS.escape(id)}`)));
-      if (found >= 0) initial = found;
+      current.node.append(child.cloneNode(true));
     }
-    renderChapter(initial);
-    if (intro?.open) intro.close();
-    if (!dialog.open) dialog.showModal();
-    currentUrl = url.pathname + url.search + url.hash;
-    if (push) history.pushState({ libraryReader: true }, '', currentUrl);
-    dialog.querySelector('[data-reader-close]').focus();
-  } catch (error) {
-    if (id === requestId) location.href = url.href; // Real page remains the fallback.
   }
+  if(current.node.childNodes.length) pieces.push(current);
+  return pieces;
 }
-
-if (dialog) {
-  prev.addEventListener('click', () => renderChapter(current - 1));
-  next.addEventListener('click', () => renderChapter(current + 1));
-  dialog.querySelector('[data-reader-close]').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('keydown', (event) => {
-    if (event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
-    if (event.key === 'ArrowRight') { event.preventDefault(); renderChapter(current + 1); }
-    if (event.key === 'ArrowLeft') { event.preventDefault(); renderChapter(current - 1); }
+async function buildChapters(url, root) {
+  const type = url.pathname.split('/').filter(Boolean)[0];
+  const pathParts = url.pathname.split('/').filter(Boolean);
+  if ((type === 'projects' || type === 'research' || type === 'experience') && pathParts.length === 1) {
+    let anchors;
+    let summary;
+    if (type === 'projects') {
+      const volume = /^#volume-[123]$/.test(url.hash) ? Number(url.hash.slice(-1)) : 1;
+      summary = `Projects · Volume ${['I','II','III'][volume-1]}`;
+      const section = root.querySelector(`[aria-labelledby="volume-${volume}"]`);
+      anchors = section ? [...section.querySelectorAll('h3 a')] : [];
+    } else {
+      summary = type === 'research' ? 'Research' : 'Experience';
+      anchors = [...root.querySelectorAll('.entry-list h2 a')];
+    }
+    const overview = {name:'Overview', node:document.createElement('div'), subs:[]};
+    const h=document.createElement('h2');h.textContent='Overview';const p=document.createElement('p');p.textContent=type==='projects'?`Explore ${summary}.`:`Explore ${summary.toLowerCase()}.`;overview.node.append(h,p);
+    const chapters = await Promise.all(anchors.map(async a => chapterFrom(await pageFor(new URL(a.href,url).pathname),labelOf(a))));
+    return {name:summary, overview, chapters, education:false};
+  }
+  const name = labelOf(root.querySelector('h1'));
+  let pieces = splitSections(root);
+  if (type === 'education') {
+    // Education uses H2 for the centered degree label and H3 for semesters.
+    const overview = pieces.find(p=>p.name==='Overview') || pieces.shift() || {name:'Overview',node:blank(),subs:[]};
+    const degree = root.querySelector('.prose');
+    const groups=[]; let group=null, current=null;
+    if(degree) for(const el of degree.children) {
+      if(el.tagName==='H2' && labelOf(el)!=='Overview') { group={name:labelOf(el),chapters:[]};groups.push(group);current=null; }
+      else if(el.tagName==='H3' && group) { current={name:labelOf(el),node:document.createElement('div'),subs:[]};current.node.append(el.cloneNode(true));group.chapters.push(current); }
+      else if(current) current.node.append(el.cloneNode(true));
+    }
+    return {name,overview,chapters:groups.flatMap(g=>g.chapters.map(c=>({...c,group:g.name}))),education:true};
+  }
+  const overview = pieces.find(p=>p.name==='Overview') || {name:'Overview',node:document.createElement('div'),subs:[]};
+  if (!overview.node.childNodes.length) { const p=document.createElement('p');p.textContent=root.querySelector('.lead')?.textContent || name;overview.node.append(p); }
+  const chapters = pieces.filter(p=>p!==overview);
+  for(const c of chapters) c.subs=[...c.node.querySelectorAll('h3,h4')].map(labelOf);
+  return {name,overview,chapters,education:false};
+}
+function makeIndexEntry(item) {
+  if(item.kind==='group') {const h=document.createElement('p');h.className='index-group';h.textContent=item.text;return h;}
+  return button(item.text,()=>goTo(item.page,item.anchor),item.kind==='sub'?'index-sub':'');
+}
+function renderIndex(container, items) {const div=document.createElement('div');div.className='book-index';for(const item of items) div.append(makeIndexEntry(item));container.append(div);}
+function makePages(book) {
+  const pages=[{kind:'blank'}];
+  const all=[{kind:'link',text:'Overview',key:'overview'}];
+  let lastGroup='';
+  book.chapters.forEach((c,i)=>{
+    if(c.group && c.group!==lastGroup) {all.push({kind:'group',text:c.group});lastGroup=c.group;}
+    all.push({kind:'link',text:book.education?c.name:`Chapter ${i+1}: ${c.name}`,key:`chapter-${i}`});
+    for(const sub of c.subs) all.push({kind:'sub',text:sub,key:`chapter-${i}`,anchor:sub});
   });
-  dialog.addEventListener('close', () => {
-    requestId++;
-    if (isHome() && currentUrl && location.pathname !== '/') history.pushState({ libraryHome: true }, '', '/');
-    currentUrl = null;
-    if (opener?.isConnected) opener.focus();
-  });
+  // Index begins on the right; fixed logical chunks extend dynamically.
+  const chunks=[]; for(let i=0;i<all.length;i+=8) chunks.push(all.slice(i,i+8));
+  for(const chunk of chunks) pages.push({kind:'index',items:chunk});
+  if(pages.length % 2 === 0) pages.push({kind:'blank'}); // next must be right
+  const positions={overview:pages.length};pages.push({kind:'content',node:book.overview.node});
+  book.chapters.forEach((chapter,i)=>{positions[`chapter-${i}`]=pages.length;pages.push({kind:'content',node:chapter.node});});
+  for(const item of all) if(item.key) item.page=positions[item.key];
+  entries=all;
+  if(pages.length%2) pages.push({kind:'blank'});
+  return Array.from({length:pages.length/2},(_,i)=>[pages[i*2],pages[i*2+1]]);
 }
-
-document.addEventListener('click', (event) => {
-  const link = event.target.closest('a');
-  if (!link || !isHome() || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute('download')) return;
-  const url = new URL(link.href, location.href);
-  if (url.origin !== location.origin || url.pathname === '/' || !/^\/(projects|research|experience|education|about|contact|skills|downloads|awards|certifications|research-interests|exploring|interests)\//.test(url.pathname)) return;
-  event.preventDefault();
-  openReader(url, { trigger: link });
-});
-window.addEventListener('popstate', () => {
-  if (!isHome()) return;
-  const url = new URL(location.href);
-  if (url.pathname === '/') { currentUrl = null; if (dialog?.open) dialog.close(); }
-  else openReader(url, { push: false });
-});
-
-if (intro) {
-  const openIntro = () => { if (!intro.open && !dialog?.open) intro.showModal(); };
-  document.querySelectorAll('[data-intro-open]').forEach((button) => button.addEventListener('click', openIntro));
-  const rollAway = () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.close(); return; }
-    intro.classList.add('rolling');
-    setTimeout(() => { intro.close(); intro.classList.remove('rolling'); }, 320);
-  };
-  intro.querySelectorAll('[data-intro-close]').forEach((button) => button.addEventListener('click', rollAway));
-  intro.addEventListener('click', (event) => { if (event.target === intro) rollAway(); });
-  intro.addEventListener('cancel', (event) => { event.preventDefault(); rollAway(); });
-  // A failure to access storage should never prevent browsing.
-  try { if (!sessionStorage.getItem('library-intro-seen')) { openIntro(); sessionStorage.setItem('library-intro-seen', '1'); } } catch { /* no auto-open when storage is unavailable */ }
+function fill(element,p) {
+  element.replaceChildren();if(!p||p.kind==='blank')return;
+  if(p.kind==='index'){const h=document.createElement('h3');h.textContent='Contents';element.append(h);renderIndex(element,p.items);}
+  else element.append(p.node.cloneNode(true));
 }
+function renderSpread(i) {
+  if(!spreads.length)return;spread=Math.max(0,Math.min(i,spreads.length-1));
+  fill(left,spreads[spread][0]);fill(right,spreads[spread][1]);prev.disabled=spread===0;next.disabled=spread===spreads.length-1;
+  status.textContent=`Pages ${spread*2+1}–${spread*2+2} of ${spreads.length*2}`;
+}
+function goTo(pageNumber,anchor) {
+  renderSpread(Math.floor(pageNumber/2));
+  if(anchor){const target=[...dialog.querySelectorAll('.book-page h2,.book-page h3,.book-page h4')].find(el=>labelOf(el)===anchor);target?.scrollIntoView({block:'nearest'});}
+}
+async function open(url,{push=true,trigger=null,fromDocument=false}={}) {
+  const id=++seq;
+  try {
+    const root=fromDocument?document.querySelector('main article.reading-page, main section.reading-page'):await pageFor(url.pathname);
+    if(!root)throw Error('No readable page');
+    const book=await buildChapters(url,root);if(id!==seq)return;
+    opener=trigger||opener;title.textContent=book.name;spreads=makePages(book);contents.replaceChildren();renderIndex(contents,entries);renderSpread(0);
+    if(intro?.open) intro.close();if(!dialog.open)dialog.showModal();bookUrl=url.pathname+url.search+url.hash;
+    if(push)history.pushState({reader:true},'',bookUrl);dialog.querySelector('[data-reader-close]').focus();
+  } catch(e) { if(id===seq && !fromDocument) location.href=url.href; else { document.body.classList.remove('direct-reader'); console.error('Reader unavailable; regular page remains available.',e); } }
+}
+if(dialog){prev.addEventListener('click',()=>renderSpread(spread-1));next.addEventListener('click',()=>renderSpread(spread+1));dialog.querySelector('[data-to-index]').addEventListener('click',()=>renderSpread(0));dialog.querySelector('[data-reader-close]').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable="true"]'))return;if(e.key==='ArrowRight'){e.preventDefault();renderSpread(spread+1);}if(e.key==='ArrowLeft'){e.preventDefault();renderSpread(spread-1);}});dialog.addEventListener('close',()=>{seq++;if(direct){location.href='/';return;}if(bookUrl&&location.pathname!=='/')history.pushState({home:true},'','/');bookUrl=null;if(opener?.isConnected)opener.focus();});}
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||a.target||a.hasAttribute('download'))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!supported.test(u.pathname)||(!isHome()&&!dialog?.open))return;e.preventDefault();open(u,{trigger:a});});
+window.addEventListener('popstate',()=>{const u=new URL(location.href);if(u.pathname==='/'){bookUrl=null;if(dialog?.open)dialog.close();}else if(supported.test(u.pathname))open(u,{push:false});});
+if(!isHome() && supported.test(location.pathname) && dialog){direct=true;document.body.classList.add('direct-reader');open(new URL(location.href),{push:false,fromDocument:true});}
+if(intro){const start=()=>{if(!intro.open&&!dialog?.open)intro.showModal();};document.querySelectorAll('[data-intro-open]').forEach(x=>x.addEventListener('click',start));const stop=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){intro.close();return;}intro.classList.add('rolling');setTimeout(()=>{intro.close();intro.classList.remove('rolling');},320);};intro.querySelectorAll('[data-intro-close]').forEach(x=>x.addEventListener('click',stop));intro.addEventListener('click',e=>{if(e.target===intro)stop();});intro.addEventListener('cancel',e=>{e.preventDefault();stop();});try{if(!sessionStorage.getItem('library-intro-seen')){start();sessionStorage.setItem('library-intro-seen','1');}}catch{}}
