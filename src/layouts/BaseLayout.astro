@@ -7,6 +7,8 @@ import '../styles/library-scene.css';
 import '../styles/book-reader.css';
 import '../styles/book-refinement.css';
 import '../styles/atmosphere.css';
+import '../styles/rexy.css';
+import RexyGuide from '../components/RexyGuide.astro';
 import { profile } from '../data/profile';
 import { books } from '../data/scene';
 import CvLink from '../components/CvLink.astro';
@@ -20,10 +22,10 @@ const mainNav = [['Projects','/projects/'], ['Research','/research/'], ['Experie
 <header class="scene-header"><a class="scene-brand" href="/" aria-label={`${profile.name}, home`}>{profile.name}</a>
   <nav class="scene-navigation" aria-label="Main navigation">{mainNav.map(([label, href]) => <a href={href} data-reader>{label}</a>)}<CvLink /></nav>
   {isLibrary && <button type="button" class="intro-reopen" data-intro-open>Introduction</button>}
-  <button type="button" class="candle-toggle candle-toggle-header" data-candle-toggle aria-pressed="false">Candlelight: off</button>
   <details class="quick-index" id="sections"><summary>Section index</summary><nav aria-label="Section index">{books.map((book) => <a href={book.href} data-reader>{book.label}</a>)}</nav></details>
 </header>
 <main id="main" tabindex="-1"><slot /></main>
+{isLibrary && <RexyGuide />}
 {!isLibrary && <footer class="site-footer"><div class="shell"><a href="/">Return to the library</a></div></footer>}
 <dialog class="reader-dialog" aria-labelledby="reader-title">
   <div class="reader-paper">
@@ -37,4 +39,5 @@ const mainNav = [['Projects','/projects/'], ['Research','/research/'], ['Experie
 </dialog>
 <script src="../scripts/library-reader.js"></script>
 <script src="../scripts/atmosphere.js"></script>
+<script src="../scripts/rexy.js"></script>
 </body></html>
