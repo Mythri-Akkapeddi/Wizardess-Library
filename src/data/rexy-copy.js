@@ -1,4 +1,4 @@
-// M is a placeholder. Replace it with your preferred first name before publishing.
+// M is a placeholder
 export const ownerName = 'M';
 export const tour = [
   { title: 'Meet Rexy', text: `Hello! I’m Rexy, ${ownerName}’s loyal library companion. I can show you around, or you may close this window and explore at your own pace. I’ll be on the desk whenever you need me.` },
