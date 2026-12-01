@@ -1,0 +1,17 @@
+---
+---
+<div class="library-tools" aria-label="Library tools">
+  <details><summary>Library tools</summary><div>
+    <button type="button" class="candle-toggle" data-candle-toggle aria-pressed="false">Candlelight: off</button>
+    <button type="button" data-search-open>Search library</button>
+    <button type="button" data-rexy-open>Ask Rexy</button>
+  </div></details>
+</div>
+<section id="rexy-panel" class="rexy-panel" role="dialog" aria-labelledby="rexy-title" hidden>
+  <div class="rexy-panel-top"><p class="rexy-eyebrow">The library’s guide</p><button type="button" data-rexy-close aria-label="Close Rexy’s guide">×</button></div>
+  <h2 id="rexy-title">Rexy</h2>
+  <div data-rexy-menu hidden><p>What would you like to know?</p><div class="rexy-topics" data-rexy-topics></div><button type="button" data-rexy-tour>Take the tour</button></div>
+  <div data-rexy-message hidden><p data-rexy-text></p><div class="rexy-actions"><button type="button" data-rexy-back>Back to topics</button><button type="button" data-rexy-next>Continue</button></div></div>
+  <details class="rexy-settings"><summary>Move or hide Rexy</summary><p>Drag Rexy on the desk, or move using these controls.</p><div class="rexy-move"><button type="button" data-move="left">Left</button><button type="button" data-move="right">Right</button><button type="button" data-move="up">Up</button><button type="button" data-move="down">Down</button><button type="button" data-move="reset">Reset position</button></div><button type="button" data-rexy-hide>Hide Rexy</button></details>
+</section>
+<dialog class="library-search" aria-labelledby="search-heading"><div class="search-content"><div class="search-top"><h2 id="search-heading">Search the library</h2><button type="button" data-search-close aria-label="Close search">×</button></div><label for="library-search-input">Search by title, topic or content</label><input id="library-search-input" type="search" autocomplete="off" placeholder="e.g. computer vision" /><p class="search-status" data-search-status aria-live="polite">Enter a word to search.</p><ul data-search-results></ul><p><a href="/#sections">Browse the section index</a></p></div></dialog>
