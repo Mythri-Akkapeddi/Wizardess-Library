@@ -14,4 +14,14 @@
   <div data-rexy-message hidden><p data-rexy-text></p><div class="rexy-actions"><button type="button" data-rexy-back>Back to topics</button><button type="button" data-rexy-next>Continue</button></div></div>
   <details class="rexy-settings"><summary>Move or hide Rexy</summary><p>Drag Rexy on the desk, or move using these controls.</p><div class="rexy-move"><button type="button" data-move="left">Left</button><button type="button" data-move="right">Right</button><button type="button" data-move="up">Up</button><button type="button" data-move="down">Down</button><button type="button" data-move="reset">Reset position</button></div><button type="button" data-rexy-hide>Hide Rexy</button></details>
 </section>
-<dialog class="library-search" aria-labelledby="search-heading"><div class="search-content"><div class="search-top"><h2 id="search-heading">Search the library</h2><button type="button" data-search-close aria-label="Close search">×</button></div><label for="library-search-input">Search by title, topic or content</label><input id="library-search-input" type="search" autocomplete="off" placeholder="e.g. computer vision" /><p class="search-status" data-search-status aria-live="polite">Enter a word to search.</p><ul data-search-results></ul><p><a href="/#sections">Browse the section index</a></p></div></dialog>
+<dialog class="rexy-tour" aria-labelledby="rexy-tour-title" aria-describedby="rexy-tour-text">
+  <div class="rexy-tour-stage">
+    <div class="rexy-tour-card">
+      <div class="rexy-panel-top"><p class="rexy-eyebrow">The library’s guide</p><button type="button" data-tour-close aria-label="Close Rexy’s tour">×</button></div>
+      <h2 id="rexy-tour-title"></h2><p id="rexy-tour-text"></p>
+      <div class="rexy-actions"><span data-tour-position aria-live="polite"></span><button type="button" data-tour-next>Continue</button></div>
+    </div>
+    <img src="/images/library/dino.webp" alt="" class="rexy-tour-figure" />
+  </div>
+</dialog>
+<dialog class="library-search" aria-labelledby="search-heading"><div class="search-content"><div class="search-top"><h2 id="search-heading">Search the library</h2><button type="button" data-search-close aria-label="Close search">×</button></div><label for="library-search-input">Search by title, topic or content</label><input id="library-search-input" type="search" autocomplete="off" placeholder="e.g. computer vision" /><div class="tag-suggestions" data-tag-container hidden><p>Suggested topics</p><ul data-tag-suggestions aria-label="Suggested search topics"></ul></div><p class="search-status" data-search-status aria-live="polite">Enter a word to search.</p><ul data-search-results></ul><p><a href="/#sections">Browse the section index</a></p></div></dialog>
