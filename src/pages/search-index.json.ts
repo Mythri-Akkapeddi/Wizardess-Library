@@ -8,7 +8,7 @@ export async function GET() {
   ] as const;
   const results = await Promise.all(groups.map(async (group) => {
     const entries = await getCollection(group.name);
-    return entries.map((entry) => ({ title: entry.data.title, description: entry.data.description, url: `${group.prefix}${entry.id}/`, text: (entry.body || '').replace(/[`#*_[\]()>]/g, ' ').replace(/\s+/g, ' ').slice(0, 12000) }));
+    return entries.map((entry) => ({ title: entry.data.title, description: entry.data.description, tags: entry.data.tags, url: `${group.prefix}${entry.id}/`, text: (entry.body || '').replace(/[`#*_[\]()>]/g, ' ').replace(/\s+/g, ' ').slice(0, 12000) }));
   }));
   return new Response(JSON.stringify(results.flat()), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 }
