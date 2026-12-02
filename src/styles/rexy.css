@@ -36,3 +36,38 @@ html.rexy-ready .search-hotspot { display:block; position:absolute; left:61%; to
 .library-search li p { margin:.15rem 0; }
 .library-search a { color:#59340c; }
 @media (max-width:850px) { .search-hotspot { display:none !important; } .rexy-panel { top:1rem; left:1rem; } .rexy-topics { grid-template-columns:1fr; } }
+
+/* Reader margins follow the printed page, leaving room for the illustrated frame. */
+@media (min-width:801px) {
+  .reader-dialog .book-spread { padding-inline:6%; box-sizing:border-box; }
+  .reader-dialog .book-page { box-sizing:border-box; min-width:0; padding:clamp(1.5rem,3vw,3.2rem); overflow-wrap:anywhere; }
+}
+.reader-dialog .book-page img, .reader-dialog .book-page pre { max-width:100%; }
+.reader-dialog .book-page pre { overflow-x:auto; }
+.book-edge { position:absolute; z-index:2; top:30%; bottom:30%; width:2.4rem; padding:0; border:0; background:transparent; color:transparent; cursor:pointer; font-size:1.8rem; }
+.book-edge--previous { left:0; }
+.book-edge--next { right:0; }
+.book-edge:hover:not(:disabled), .book-edge:focus-visible { color:#fff5df; background:#27180fc9; outline:2px solid #e2bf77; }
+.book-edge:disabled { cursor:default; }
+@media (max-width:800px) { .book-edge { display:none; } }
+
+html.rexy-ready .rexy-layer:not([hidden]) { width:clamp(115px,16%,215px); }
+.rexy-figure img { user-select:none; -webkit-user-drag:none; pointer-events:none; }
+.rexy-tour { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:transparent; overflow:auto; color:#281b13; }
+.rexy-tour::backdrop { background:rgba(12,8,8,.72); }
+.rexy-tour-stage { position:absolute; left:clamp(1rem,5vw,5rem); bottom:clamp(1rem,4vh,3rem); width:min(35rem,calc(100vw - 2rem)); display:flex; flex-direction:column; align-items:flex-start; gap:.8rem; }
+.rexy-tour-card { box-sizing:border-box; width:100%; padding:1.25rem 1.4rem; background:#f4e6c7; border:2px solid #856337; border-radius:.5rem; box-shadow:0 1rem 3rem #000b,inset 0 0 0 4px #e1c99a; font:1.1rem/1.55 Georgia,serif; }
+.rexy-tour-card h2 { margin:.3rem 0 .6rem; color:#57340e; font:italic 1.9rem Georgia,serif; }
+.rexy-tour-card button { min-height:44px; padding:.45rem .8rem; border:1px solid #694517; border-radius:.35rem; background:#fff4dd; color:#291d14; font:inherit; cursor:pointer; }
+.rexy-tour-card button:focus-visible { outline:3px solid #694517; outline-offset:3px; }
+.rexy-tour-card .rexy-actions { align-items:center; justify-content:space-between; }
+.rexy-tour-figure { width:clamp(170px,23vw,300px); max-height:32vh; object-fit:contain; object-position:left bottom; }
+.tag-suggestions p { margin:.7rem 0 .3rem; font-weight:bold; }
+.library-search .tag-suggestions ul { display:flex; flex-wrap:wrap; gap:.35rem; list-style:none; padding:0; margin:0; }
+.library-search .tag-suggestions li { margin:0; }
+.tag-suggestions[hidden] { display:none; }
+@media (max-width:600px), (max-height:600px) {
+ .rexy-tour-stage { position:relative; left:auto; bottom:auto; margin:1rem; width:calc(100% - 2rem); }
+ .rexy-tour-card { font-size:1rem; }
+ .rexy-tour-figure { width:150px; max-height:24vh; }
+}
