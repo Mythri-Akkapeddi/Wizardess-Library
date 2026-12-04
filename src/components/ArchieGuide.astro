@@ -1,0 +1,27 @@
+---
+---
+<div class="library-tools" aria-label="Library tools">
+  <details><summary>Library tools</summary><div>
+    <button type="button" class="candle-toggle" data-candle-toggle aria-pressed="false">Candlelight: off</button>
+    <button type="button" data-search-open>Search library</button>
+    <button type="button" data-archie-open>Ask Archie</button>
+  </div></details>
+</div>
+<section id="archie-panel" class="archie-panel" role="dialog" aria-labelledby="archie-title" hidden>
+  <div class="archie-panel-top"><p class="archie-eyebrow">The library’s guide</p><button type="button" data-archie-close aria-label="Close Archie’s guide">×</button></div>
+  <h2 id="archie-title">Archie</h2>
+  <div data-archie-menu hidden><p>What would you like to know?</p><div class="archie-topics" data-archie-topics></div><button type="button" data-archie-tour>Take the tour</button></div>
+  <div data-archie-message hidden><p data-archie-text></p><div class="archie-actions"><button type="button" data-archie-back>Back to topics</button><button type="button" data-archie-next>Continue</button></div></div>
+  <details class="archie-settings"><summary>Move or hide Archie</summary><p>Drag Archie on the desk, or move using these controls.</p><div class="archie-move"><button type="button" data-move="left">Left</button><button type="button" data-move="right">Right</button><button type="button" data-move="up">Up</button><button type="button" data-move="down">Down</button><button type="button" data-move="reset">Reset position</button></div><button type="button" data-archie-hide>Hide Archie</button></details>
+</section>
+<dialog class="archie-tour" aria-labelledby="archie-tour-title" aria-describedby="archie-tour-text">
+  <div class="archie-tour-stage">
+    <div class="archie-tour-card">
+      <div class="archie-panel-top"><p class="archie-eyebrow">The library’s guide</p><button type="button" data-tour-close aria-label="Close Archie’s tour">×</button></div>
+      <h2 id="archie-tour-title"></h2><p id="archie-tour-text"></p>
+      <div class="archie-actions"><span data-tour-position aria-live="polite"></span><button type="button" data-tour-next>Continue</button></div>
+    </div>
+    <img src="/images/library/dino.webp" alt="" class="archie-tour-figure" />
+  </div>
+</dialog>
+<dialog class="library-search" aria-labelledby="search-heading"><div class="search-content"><div class="search-top"><h2 id="search-heading">Search the library</h2><button type="button" data-search-close aria-label="Close search">×</button></div><label for="library-search-input">Search by title, topic or content</label><input id="library-search-input" type="search" autocomplete="off" placeholder="e.g. computer vision" /><div class="tag-suggestions" data-tag-container hidden><p>Suggested topics</p><ul data-tag-suggestions aria-label="Suggested search topics"></ul></div><p class="search-status" data-search-status aria-live="polite">Enter a word to search.</p><ul data-search-results></ul><p><a href="/#sections">Browse the section index</a></p></div></dialog>
