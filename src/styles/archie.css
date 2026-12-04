@@ -1,0 +1,74 @@
+/* Archie and search are enhancements. Native links remain available without JS. */
+.library-tools, .archie-layer, .search-hotspot { display:none; }
+html.archie-ready .library-tools { display:block; position:fixed; left:1rem; bottom:1rem; z-index:8; }
+.library-tools details { position:relative; }
+.library-tools summary, .library-tools button { min-height:44px; padding:.45rem .7rem; background:#251a14; color:#fff5df; border:1px solid #d8bc80; border-radius:.35rem; font:inherit; cursor:pointer; }
+.library-tools summary { list-style:none; }
+.library-tools details > div { position:absolute; left:0; bottom:100%; display:grid; gap:.3rem; width:13rem; padding:.5rem; background:#251a14; border:1px solid #d8bc80; }
+html.atmosphere-ready .library-tools .candle-toggle { display:block; }
+html.archie-ready .archie-layer:not([hidden]) { display:block; position:absolute; z-index:3; width:clamp(85px,12%,160px); }
+.archie-figure { display:block; width:100%; border:0; padding:0; background:transparent; cursor:grab; touch-action:none; }
+.archie-figure:active { cursor:grabbing; }
+.archie-figure img { display:block; width:100%; height:auto; object-fit:contain; }
+.archie-figure:focus-visible, .search-hotspot:focus-visible { outline:3px solid #fff4d4; outline-offset:3px; }
+html.archie-ready .search-hotspot { display:block; position:absolute; left:61%; top:79%; width:17%; height:13%; border:0; background:transparent; cursor:pointer; }
+.search-hotspot span { position:absolute; left:50%; top:0; transform:translate(-50%,-100%); opacity:0; padding:.3rem .5rem; border:1px solid #d8bc80; border-radius:.3rem; background:#211711; color:#fff7e8; font:700 .9rem system-ui,sans-serif; }
+.search-hotspot:hover span,.search-hotspot:focus-visible span { opacity:1; }
+.archie-panel[hidden],.archie-panel [hidden] { display:none !important; }
+.archie-panel { position:fixed; z-index:20; top:clamp(1rem,7vh,5rem); left:clamp(1rem,4vw,4rem); width:min(27rem,calc(100vw - 2rem)); max-height:calc(100dvh - 2rem); overflow:auto; padding:1.2rem; border:2px solid #856337; border-radius:.5rem; background:#f4e6c7; color:#281b13; box-shadow:0 1rem 3rem #000b, inset 0 0 0 4px #e1c99a; font-family:Georgia,serif; line-height:1.55; }
+.archie-panel-top,.search-top { display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+.archie-panel h2,.library-search h2 { color:#57340e; margin:.25rem 0 .6rem; font:italic 1.65rem Georgia,serif; }
+.archie-eyebrow { font:700 .75rem system-ui,sans-serif; text-transform:uppercase; letter-spacing:.12em; color:#694517; margin:0; }
+.archie-panel button,.library-search button { min-height:44px; padding:.45rem .65rem; border:1px solid #694517; border-radius:.35rem; background:#fff4dd; color:#291d14; font:inherit; cursor:pointer; }
+.archie-panel button:focus-visible,.library-search :focus-visible,.library-tools :focus-visible { outline:3px solid #87602c; outline-offset:3px; }
+.archie-topics { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; margin:.75rem 0; }
+.archie-topics button { border-radius:1rem; text-align:left; }
+.archie-actions,.archie-move { display:flex; flex-wrap:wrap; gap:.4rem; margin:.7rem 0; }
+.archie-settings { margin-top:.8rem; border-top:1px solid #a18761; padding-top:.5rem; font-size:.9rem; }
+.archie-settings summary { cursor:pointer; min-height:44px; display:flex; align-items:center; }
+.library-search { width:min(38rem,calc(100vw - 2rem)); max-height:85vh; overflow:auto; padding:0; border:2px solid #856337; background:#f4e6c7; color:#281b13; border-radius:.5rem; }
+.library-search::backdrop { background:#100a09bb; }
+.search-content { padding:1.25rem; }
+.library-search label { display:block; margin:.75rem 0 .3rem; }
+.library-search input { width:100%; min-height:44px; padding:.5rem; border:2px solid #694517; background:#fffaf0; color:#21150c; font:inherit; }
+.library-search ul { padding-left:1.3rem; }
+.library-search li { margin:.75rem 0; }
+.library-search li p { margin:.15rem 0; }
+.library-search a { color:#59340c; }
+@media (max-width:850px) { .search-hotspot { display:none !important; } .archie-panel { top:1rem; left:1rem; } .archie-topics { grid-template-columns:1fr; } }
+
+/* Reader margins follow the printed page, leaving room for the illustrated frame. */
+@media (min-width:801px) {
+  .reader-dialog .book-spread { padding-inline:6%; box-sizing:border-box; }
+  .reader-dialog .book-page { box-sizing:border-box; min-width:0; padding:clamp(1.5rem,3vw,3.2rem); overflow-wrap:anywhere; }
+}
+.reader-dialog .book-page img, .reader-dialog .book-page pre { max-width:100%; }
+.reader-dialog .book-page pre { overflow-x:auto; }
+.reader-dialog .book-spread { position:relative; }
+.book-edge { position:absolute; z-index:2; top:30%; bottom:30%; width:2.4rem; padding:0; border:0; background:transparent; color:transparent; cursor:pointer; font-size:1.8rem; }
+.book-edge--previous { left:0; }
+.book-edge--next { right:0; }
+.book-edge:hover:not(:disabled), .book-edge:focus-visible { color:#fff5df; background:#27180fc9; outline:2px solid #e2bf77; }
+.book-edge:disabled { cursor:default; }
+@media (max-width:800px) { .book-edge { display:none; } }
+
+html.archie-ready .archie-layer:not([hidden]) { width:clamp(115px,16%,215px); }
+.archie-figure img { user-select:none; -webkit-user-drag:none; pointer-events:none; }
+.archie-tour { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:transparent; overflow:auto; color:#281b13; }
+.archie-tour::backdrop { background:rgba(12,8,8,.72); }
+.archie-tour-stage { position:absolute; left:clamp(1rem,5vw,5rem); bottom:clamp(1rem,4vh,3rem); width:min(35rem,calc(100vw - 2rem)); display:flex; flex-direction:column; align-items:flex-start; gap:.8rem; }
+.archie-tour-card { box-sizing:border-box; width:100%; padding:1.25rem 1.4rem; background:#f4e6c7; border:2px solid #856337; border-radius:.5rem; box-shadow:0 1rem 3rem #000b,inset 0 0 0 4px #e1c99a; font:1.1rem/1.55 Georgia,serif; }
+.archie-tour-card h2 { margin:.3rem 0 .6rem; color:#57340e; font:italic 1.9rem Georgia,serif; }
+.archie-tour-card button { min-height:44px; padding:.45rem .8rem; border:1px solid #694517; border-radius:.35rem; background:#fff4dd; color:#291d14; font:inherit; cursor:pointer; }
+.archie-tour-card button:focus-visible { outline:3px solid #694517; outline-offset:3px; }
+.archie-tour-card .archie-actions { align-items:center; justify-content:space-between; }
+.archie-tour-figure { width:clamp(170px,23vw,300px); max-height:32vh; object-fit:contain; object-position:left bottom; }
+.tag-suggestions p { margin:.7rem 0 .3rem; font-weight:bold; }
+.library-search .tag-suggestions ul { display:flex; flex-wrap:wrap; gap:.35rem; list-style:none; padding:0; margin:0; }
+.library-search .tag-suggestions li { margin:0; }
+.tag-suggestions[hidden] { display:none; }
+@media (max-width:600px), (max-height:600px) {
+ .archie-tour-stage { position:relative; left:auto; bottom:auto; margin:1rem; width:calc(100% - 2rem); }
+ .archie-tour-card { font-size:1rem; }
+ .archie-tour-figure { width:150px; max-height:24vh; }
+}
