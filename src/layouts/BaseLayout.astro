@@ -1,14 +1,14 @@
 ---
 import '../styles/tokens.css';
 import '../styles/global.css';
-import '../styles/phase2.css';
-import '../styles/phase3.css';
+import '../styles/content.css';
+import '../styles/accessibility.css';
 import '../styles/library-scene.css';
 import '../styles/book-reader.css';
 import '../styles/book-refinement.css';
 import '../styles/atmosphere.css';
-import '../styles/rexy.css';
-import RexyGuide from '../components/RexyGuide.astro';
+import '../styles/archie.css';
+import ArchieGuide from '../components/ArchieGuide.astro';
 import { profile } from '../data/profile';
 import { books } from '../data/scene';
 import CvLink from '../components/CvLink.astro';
@@ -25,7 +25,7 @@ const mainNav = [['Projects','/projects/'], ['Research','/research/'], ['Experie
   <details class="quick-index" id="sections"><summary>Section index</summary><nav aria-label="Section index">{books.map((book) => <a href={book.href} data-reader>{book.label}</a>)}</nav></details>
 </header>
 <main id="main" tabindex="-1"><slot /></main>
-{isLibrary && <RexyGuide />}
+{isLibrary && <ArchieGuide />}
 {!isLibrary && <footer class="site-footer"><div class="shell"><a href="/">Return to the library</a></div></footer>}
 <dialog class="reader-dialog" aria-labelledby="reader-title">
   <div class="reader-paper">
@@ -39,5 +39,5 @@ const mainNav = [['Projects','/projects/'], ['Research','/research/'], ['Experie
 </dialog>
 <script src="../scripts/library-reader.js"></script>
 <script src="../scripts/atmosphere.js"></script>
-<script src="../scripts/rexy.js"></script>
+<script src="../scripts/archie.js"></script>
 </body></html>
