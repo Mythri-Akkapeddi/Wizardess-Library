@@ -1,7 +1,5 @@
-// Will replace M.A. with public name before publishing.
-// Centralizing this value also updates the page title and footer.
 export const profile = {
-  name: 'M.A.',
+  name: 'Mythri Akkapeddi',
   role: 'Final-year CS–AI undergraduate · AI developer · Undergraduate researcher',
   introduction:
     'I build AI systems that turn complex ideas into practical tools, from language-model applications to computer vision. My work spans research and hands-on development, and I’m interested in opportunities to learn, collaborate and contribute through internships.',
