@@ -1,19 +1,23 @@
 ---
 title: "Research interests"
-description: "Areas of interest to review and personalize."
+description: "Areas of research interest."
 links: []
 ---
 
 ## Applied machine learning
 
-Exploring ecological and environmental questions using data.
+Interested in applying machine learning to environmental and ecological problems, including animal monitoring, biodiversity conservation and ecosystem analysis. Curious about how data-driven methods can support wildlife research and conservation efforts.
 
 ## Computer vision and accessibility
 
-Studying how visual interaction can make interfaces more accessible.
+Interested in exploring computer vision and its applications in accessibility. Particularly curious about how visual recognition and image understanding can improve human-computer interaction and make technology more inclusive.
 
-## Language systems
+## Federated Learning and AI
 
-Exploring retrieval-augmented generation and dependable AI workflows.
+Interested in federated learning and privacy-preserving AI, particularly how machine learning models can learn from distributed data without requiring it to be centrally stored. Curious about its applications in building more secure and privacy-conscious AI systems.
 
-These are provisional suggestions. Replace or approve them before publishing.
+## AI in Healthcare
+
+Interested in exploring applications of AI in healthcare, including medical image analysis, disease detection and health monitoring. Curious about how machine learning can support healthcare research and contribute to better health outcomes.
+
+
