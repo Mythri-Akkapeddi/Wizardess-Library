@@ -1,21 +1,27 @@
 ---
 title: "GestureRead"
-description: "Real-time gesture-controlled accessibility for hands-free reading."
+description: "GestureRead is a Chrome extension for hands-free reading. It uses hand landmarks to translate gestures into controls for scrolling, zoom and page brightnes"
 volume: 1
 order: 10
 status: "In development"
-tags: ["Computer vision", "MediaPipe", "Accessibility"]
-links: []
+tags: ["project", "computer vision", "accessibility", "MediaPipe", "Chrome extension"]
+links:
+  - label: "GitHub repository"
+    url: "https://github.com/Mythri-Akkapeddi/GestureRead"
 ---
 
-## Overview
+<!-- ## Overview
 
-GestureRead is a Chrome extension being developed for hands-free reading, using hand-landmark tracking for scrolling, zoom and brightness control.
+GestureRead is a Chrome extension for hands-free reading. It uses hand landmarks to translate gestures into controls for scrolling, zoom and page brightness. -->
 
-## Approach
+---
 
-It combines MediaPipe landmarks with pose classification, five-frame temporal smoothing, pinch hysteresis and per-gesture cooldowns to reduce noisy detections and unintended actions.
+## Interaction design
 
-## Details to add
+MediaPipe hand tracking supplies landmarks for gesture recognition. Temporal smoothing, pose classification, pinch hysteresis and per-gesture cooldowns help reduce noisy detections and unintended interactions.
 
-Add your role, project dates, current limitations, and repository or demo links when ready.
+---
+
+## Engineering and evaluation
+
+The implementation includes calibration and local gesture logging, with Chrome extension components coordinating background, content and user-interface behavior.
