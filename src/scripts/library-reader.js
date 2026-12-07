@@ -74,16 +74,111 @@ async function buildChapters(url, root) {
   const name = labelOf(root.querySelector('h1'));
   let pieces = splitSections(root);
   if (type === 'education') {
-    // Education uses H2 for the centered degree label and H3 for semesters.
-    const overview = pieces.find(p=>p.name==='Overview') || pieces.shift() || {name:'Overview',node:blank(),subs:[]};
-    const degree = root.querySelector('.prose');
-    const groups=[]; let group=null, current=null;
-    if(degree) for(const el of degree.children) {
-      if(el.tagName==='H2' && labelOf(el)!=='Overview') { group={name:labelOf(el),chapters:[]};groups.push(group);current=null; }
-      else if(el.tagName==='H3' && group) { current={name:labelOf(el),node:document.createElement('div'),subs:[]};current.node.append(el.cloneNode(true));group.chapters.push(current); }
-      else if(current) current.node.append(el.cloneNode(true));
+    // Education uses:
+    // ## Overview
+    // ## Degree name
+    // ### Semester name
+
+    const prose = root.querySelector('.prose');
+
+    const overview = {
+      name: 'Overview',
+      node: document.createElement('div'),
+      subs: []
+    };
+
+    const groups = [];
+
+    let activeSection = null;
+    let group = null;
+    let semester = null;
+
+    if (prose) {
+      for (const el of prose.children) {
+        if (el.tagName === 'H2') {
+          const heading = labelOf(el);
+
+          if (heading.toLowerCase() === 'overview') {
+            activeSection = 'overview';
+            group = null;
+            semester = null;
+
+            overview.node.append(el.cloneNode(true));
+          } else {
+            activeSection = 'degree';
+            semester = null;
+
+            group = {
+              name: heading,
+              introduction: [],
+              chapters: []
+            };
+
+            groups.push(group);
+          }
+
+          continue;
+        }
+
+        if (el.tagName === 'H3' && group) {
+          semester = {
+            name: labelOf(el),
+            node: document.createElement('div'),
+            subs: []
+          };
+
+          semester.node.append(el.cloneNode(true));
+          group.chapters.push(semester);
+          activeSection = 'semester';
+
+          continue;
+        }
+
+        if (activeSection === 'overview') {
+          overview.node.append(el.cloneNode(true));
+        } else if (activeSection === 'degree' && group) {
+          // Preserve text between the degree heading and its first semester.
+          group.introduction.push(el.cloneNode(true));
+        } else if (activeSection === 'semester' && semester) {
+          semester.node.append(el.cloneNode(true));
+        }
+      }
     }
-    return {name,overview,chapters:groups.flatMap(g=>g.chapters.map(c=>({...c,group:g.name}))),education:true};
+
+    // Put each degree's introduction after the education overview with the degree name as a heading.
+    for (const degree of groups) {
+      if (degree.introduction.length > 0) {
+        const heading = document.createElement('h2');
+        heading.textContent = degree.name;
+
+        overview.node.append(heading);
+
+        for (const element of degree.introduction) {
+          overview.node.append(element);
+        }
+      }
+    }
+
+    // If there is no explicit overview, use the page description.
+    if (!overview.node.childNodes.length) {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = root.querySelector('.lead')?.textContent || name;
+      overview.node.append(paragraph);
+    }
+
+    const chapters = groups.flatMap((degree) =>
+      degree.chapters.map((chapter) => ({
+        ...chapter,
+        group: degree.name
+      }))
+    );
+
+    return {
+      name,
+      overview,
+      chapters,
+      education: true
+    };
   }
   const overview = pieces.find(p=>p.name==='Overview') || {name:'Overview',node:document.createElement('div'),subs:[]};
   if (!overview.node.childNodes.length) { const p=document.createElement('p');p.textContent=root.querySelector('.lead')?.textContent || name;overview.node.append(p); }
