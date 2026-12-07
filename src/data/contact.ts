@@ -1,10 +1,7 @@
-// Add real details later. Empty strings hide the links.
-// Example email: 'you@example.com' (without mailto:).
-// For profiles, use complete HTTPS URLs. Do not use sample or fake links.
 export const contact = {
-  email: '',
-  github: '',
-  linkedin: '',
+  email: 'my3ace496@gmail.com',
+  github: 'https://github.com/Mythri-Akkapeddi',
+  linkedin: ' linkedin.com/in/Mythri-Akkapeddi',
   instagram: '',
   spotify: ''
 };
