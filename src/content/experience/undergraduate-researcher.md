@@ -9,7 +9,10 @@ links: []
 
 ## Research
 
-Developed an ecological machine-learning framework examining year-over-year changes in owl occurrence across Europe using satellite nighttime-light data and GBIF observations. The study incorporated 1.25 million occurrence records and 40,215 spatial cells, alongside an effort-adjusted target and lagged features.
+Developed an ecological machine-learning framework examining year-over-year changes in owl
+
+---
+occurrence across Europe using satellite nighttime-light data and GBIF observations. The study incorporated 1.25 million occurrence records and 40,215 spatial cells, alongside an effort-adjusted target and lagged features.
 
 ---
 
