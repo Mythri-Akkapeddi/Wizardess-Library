@@ -1,21 +1,30 @@
 ---
 title: "AIML Intern — ITC Infotech Bengaluru"
-description: "Language-model systems, retrieval and verification for project planning."
+description: "Retrieval and language-model tools for structured project planning."
 period: "December 2025 – March 2026 · Hybrid"
 order: 10
+tags: ["experience", "internship", "large language models", "RAG", "Qdrant", "MCP", "AWS Bedrock", "project planning"]
 links: []
 ---
 
-## Work breakdown structure generation
+## Overview
 
-Developed a system that generates structured six-level work breakdown structures from project requirements, including dependencies, effort estimates and acceptance criteria.
+Worked on a system that turns project requirements into structured work breakdown structures (WBS), using organizational planning records to inform generated tasks, dependencies and timelines.
 
-## Retrieval and validation
+---
 
-Built a Sentence Transformers and Qdrant retrieval pipeline indexing 1,117 historical planning records with 384-dimensional embeddings and metadata-aware filtering. Implemented a generation–verification–repair pipeline combining deterministic rules and LLM semantic evaluation.
+## Retrieval and knowledge
 
-## AI tooling
+Built a semantic retrieval pipeline using Sentence Transformers and Qdrant. Historical planning records were converted to 384-dimensional embeddings and retrieved with metadata-aware filtering, making relevant organizational context available to the generation process.
 
-Designed modular MCP tools for retrieval, parsing, timeline computation and user feedback, using AWS Bedrock for configurable inference.
+---
 
-Replace **ITC Infotech Bengaluru** with the real employer. Add the approved certificate link when ready. Review all details for accuracy and disclosure permissions before publishing.
+## Generation and verification
+
+Worked on structured prompting and output constraints for six-level work breakdown structures, including dependencies, effort estimates and acceptance criteria. Implemented a generation–verification–repair workflow combining deterministic checks and language-model evaluation to identify structural, dependency, timeline and scope inconsistencies.
+
+---
+
+## Tools
+
+Developed modular tools for retrieval, WBS parsing, timeline computation and persistent user feedback, with AWS Bedrock used for configurable model inference. The role focused on building and integrating components of the planning workflow.
