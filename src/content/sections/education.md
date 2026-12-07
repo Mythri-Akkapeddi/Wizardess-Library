@@ -17,6 +17,8 @@ links: []
 **Years:** 2023–2027  
 **CGPA:** 9.36/10 as of semester 6.
 
+---
+
 ## Bachelor of Technology
 
 My coursework spans computer science fundamentals, mathematics, machine learning and computer vision.
@@ -27,10 +29,15 @@ I have been a top performer across all semesters, consistently ranking in the to
 
 **Semester 1 SGPA:** 8.33/10  
 **Semester 2 SGPA:** 9.29/10  
+
+---
+
 **Semester 3 SGPA:** 9.59/10  
 **Semester 4 SGPA:** 9.67/10  
 **Semester 5 SGPA:** 9.83/10  
 **Semester 6 SGPA:** 9.5/10
+
+<!-- --- -->
 
 ### Semester 1
 
@@ -41,10 +48,15 @@ I have been a top performer across all semesters, consistently ranking in the to
 - Engineering Physics Lab — A
 - Mechanics of Solids — C
 - Communication Skills in English — A
+
+---
+
 - Basic Electronics — B
 - Basic Mechanical Engineering — A
 - Workshop — A
 - Engineering Graphics I — B
+
+<!-- --- -->
 
 ### Semester 2
 
@@ -56,9 +68,14 @@ I have been a top performer across all semesters, consistently ranking in the to
 - Basic Electrical Technology — A
 - Problem Solving Using Computers — A
 - Environmental Sciences — A+
+
+---
+
 - Engineering Chemistry Lab — B
 - Problem Solving Using Computers Lab — B
 - Engineering Graphics II — B
+
+<!-- --- -->
 
 ### Semester 3
 
@@ -69,9 +86,14 @@ I have been a top performer across all semesters, consistently ranking in the to
 - Data Structures — A
 - Computer Organization and Architecture — A+
 - Digital System Design — A+
+
+---
+
 - Digital System Design Lab — A
 - Object-Oriented Programming Lab — A+
 - Data Structures Lab — A+
+
+<!-- --- -->
 
 ### Semester 4
 
@@ -82,9 +104,14 @@ I have been a top performer across all semesters, consistently ranking in the to
 - Formal Languages and Automata Theory — A
 - Database Management Systems — A+
 - Embedded Systems — A+
+
+---
+
 - Database Management Systems Lab — A+
 - Embedded Systems Lab — A+
 - Design and Analysis of Algorithms Lab — A+
+
+<!-- --- -->
 
 ### Semester 5
 
@@ -99,6 +126,8 @@ I have been a top performer across all semesters, consistently ranking in the to
 - Machine Learning Lab — A+
 - Computer Vision Lab — A+
 
+<!-- --- -->
+
 ### Semester 6
 
 **SGPA: 9.5/10**
@@ -108,9 +137,14 @@ I have been a top performer across all semesters, consistently ranking in the to
 - Vision Sensors — A
 - Human–Computer Interaction — A+
 - Engineering Economics and Finance — A
+
+---
+
 - Neural Networks and Deep Learning Lab — A+
 - Pattern Recognition Lab — A+
 - Natural Language Processing Lab — A+
+
+<!-- --- -->
 
 ### Semester 7
 
