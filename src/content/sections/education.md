@@ -7,7 +7,7 @@ links: []
 ## Overview
 Computer Science and Engineering, specialization in Artificial Intelligence; minor specialization in Computer Vision.
 
-**Institution:** XYZ Institute of Technology, Bengaluru  
+**Institution:** Manipal Institute of Technology, Bengaluru  
 **Years:** 2023–2027  
 **Expected graduation:** June 2027  
 **CGPA:** 9.36/10 as of the sixth semester.
