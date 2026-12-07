@@ -1,5 +1,5 @@
 ---
-title: "AIML Intern — ABC Company"
+title: "AIML Intern — ITC Infotech Bengaluru"
 description: "Language-model systems, retrieval and verification for project planning."
 period: "December 2025 – March 2026 · Hybrid"
 order: 10
@@ -18,4 +18,4 @@ Built a Sentence Transformers and Qdrant retrieval pipeline indexing 1,117 histo
 
 Designed modular MCP tools for retrieval, parsing, timeline computation and user feedback, using AWS Bedrock for configurable inference.
 
-Replace **ABC Company** with the real employer. Add the approved certificate link when ready. Review all details for accuracy and disclosure permissions before publishing.
+Replace **ITC Infotech Bengaluru** with the real employer. Add the approved certificate link when ready. Review all details for accuracy and disclosure permissions before publishing.
