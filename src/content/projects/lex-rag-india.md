@@ -1,21 +1,27 @@
 ---
 title: "Lex-RAG India"
-description: "A retrieval-augmented contract risk analyzer."
+description: "Lex-RAG India is a contract and NDA clause-analysis prototype. It retrieves examples from a custom Indian contract dataset and uses a language model to generate a risk category, risk level and plain-language explanation."
 volume: 1
 order: 20
-status: "Built"
-tags: ["RAG", "Sentence Transformers", "FAISS", "Streamlit"]
-links: []
+status: "Prototype"
+tags: ["project", "RAG", "NLP", "FAISS", "Sentence Transformers", "Streamlit", "legal technology"]
+links:
+  - label: "GitHub repository"
+    url: "https://github.com/Mythri-Akkapeddi/LexRAG_India"
 ---
 
-## Overview
+<!-- ## Overview
 
-A contract analysis system that retrieves semantically similar clauses from a custom Indian contracts and NDA dataset, then generates risk categories, levels and plain-language explanations.
+Lex-RAG India is a contract and NDA clause-analysis prototype. It retrieves examples from a custom Indian contract dataset and uses a language model to generate a risk category, risk level and plain-language explanation. -->
 
-## Approach
+---
 
-The system supports PDF, DOCX and TXT extraction, heuristic clause segmentation, embedding-based retrieval, metadata-aware risk context and a Streamlit interface.
+## Pipeline
 
-## Limitations
+The Streamlit interface accepts PDF, DOCX and TXT files. Text extraction and heuristic splitting produce clauses, which are embedded using Sentence Transformers and matched against a FAISS index of labelled examples. Retrieved clause metadata is supplied as context to a locally served Ollama model.
 
-Outputs require review and should not be presented as legal advice. Add project-specific evaluation results, limitations and links when ready.
+---
+
+## Limits
+
+Clause boundaries depend on simple heuristics, and generated responses may be incorrect or fail JSON parsing. This is an exploratory technical prototype, not legal advice; professional review and rigorous evaluation are needed before any consequential use.
