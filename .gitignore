@@ -5,3 +5,11 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Files and Folders
+private-guides/
+templates/MARKDOWN_PAGE_EXAMPLE.md
+INSTALLATION.md
+package-lock1.json
+src/content/READ_FIRST.md
+src/content/SECTION_TAGS.md
